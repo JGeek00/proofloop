@@ -69,7 +69,7 @@ class Flujo(unittest.TestCase):
         else:
             self.assertNotEqual(proc.returncode, 0, proc.stdout)
         self.assertNotIn("Traceback", proc.stderr)
-        return proc.stdout
+        return proc.stdout if ok else proc.stderr
 
     def red(self):
         self.cli("start", self.p)
@@ -126,7 +126,11 @@ class Flujo(unittest.TestCase):
         self.cli("start", self.p)
         self.write("test.py", "print('PASS test_f')\n")
         self.cli("red", ok=False)
-        self.cli("check", ok=False)
+        diagnostic = self.cli("check", ok=False)
+        self.assertIn("Missing RED evidence for unit", diagnostic)
+        self.assertNotIn("evidencia", diagnostic)
+        rejection = self.cli("reject", {}, ok=False)
+        self.assertIn("Missing author or reason", rejection)
         self.cli("close", ok=False)
 
     def test_plan_invalido(self):

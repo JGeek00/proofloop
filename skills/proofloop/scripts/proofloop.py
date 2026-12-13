@@ -207,7 +207,7 @@ def run_tests(action, names, s, root, docs, folder, version):
             if "red" in c:
                 require(
                     c["name"] in s["red"] and intact(s["red"][c["name"]]),
-                    "Missing evidencia RED de " + c["name"],
+                    "Missing RED evidence for " + c["name"],
                 )
     if is_red or version != s["version"]:
         invalidate(s)
@@ -406,7 +406,7 @@ def main():
         elif action == "reject":
             require(
                 text(data.get("by")) and text(data.get("reason")),
-                "Missing autor o motivo",
+                "Missing author or reason",
             )
             require(
                 isinstance(data.get("ids"), list)
